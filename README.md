@@ -1,4 +1,4 @@
-# Prompt Engineering A/B Testing — Social Media Content Generation
+# PromptRelay: Prompt Engineering A/B Testing  for Social Media Content Generation
 
 An n8n-orchestrated pipeline that A/B tests 5 different prompt engineering strategies for generating social media posts + hashtags, and scores the outputs using an LLM-as-judge evaluation step.
 
