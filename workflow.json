@@ -1,0 +1,176 @@
+{
+  "name": "workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9175bad4-5f8c-42fb-93f2-62ec6d193e61",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const topics = [\n  \"a new cold brew coffee bottle\",\n  \"an eco-friendly yoga mat\",\n  \"a subscription meal-kit service\",\n  \"wireless noise-cancelling earbuds\",\n  \"a productivity note-taking app\"\n];\n\nconst variants = [\n  { id: \"v1_naive\", label: \"Naive baseline\" },\n  { id: \"v2_persona_constraints\", label: \"Persona + constraints\" },\n  { id: \"v3_fewshot\", label: \"Few-shot style transfer\" },\n  { id: \"v4_cot\", label: \"Chain-of-thought\" },\n  { id: \"v5_fewshot_cot_hashtag_strategy\", label: \"Few-shot + CoT + hashtag strategy\" }\n];\n\nconst items = [];\nfor (const topic of topics) {\n  for (const variant of variants) {\n    items.push({\n      json: {\n        topic,\n        variantId: variant.id,\n        variantLabel: variant.label\n      }\n    });\n  }\n}\nreturn items;"
+      },
+      "id": "eca0314f-51ad-4161-a7db-7f8fcea03225",
+      "name": "Build Test Matrix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;\nconst { topic, variantId, variantLabel } = item;\n\n// Templates simulate the structural output you'd expect from each prompting strategy.\n// Swap this node for a real HTTP Request to an LLM API to get real generations.\nconst templates = {\n  v1_naive: () => `Check out our ${topic}! #new #product #musthave #shopnow #trending`,\n  v2_persona_constraints: () => `Meet the upgrade you didn't know you needed: ${topic}. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname`,\n  v3_fewshot: () => `We made ${topic}. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community`,\n  v4_cot: () => `AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: ${topic}.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname`,\n  v5_fewshot_cot_hashtag_strategy: () => `POST: We made ${topic} so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial`\n};\n\nconst generatedText = templates[variantId] ? templates[variantId]() : `Post about ${topic}.`;\n\nreturn {\n  json: {\n    topic,\n    variantId,\n    variantLabel,\n    generatedText\n  }\n};"
+      },
+      "id": "d1bd4426-c43b-479a-82c9-639f43eee631",
+      "name": "Simulate Generation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;\nconst { variantId } = item;\n\n// Base quality tiers reflect the typical real-world pattern (naive scores lowest,\n// few-shot+CoT scores highest). Swap this node for a real LLM-as-judge HTTP call\n// to get genuine scores instead of simulated ones.\nconst baseScores = {\n  v1_naive:                        { hook_strength: 2, brand_voice_fit: 2, hashtag_relevance: 2, platform_fit: 2 },\n  v2_persona_constraints:          { hook_strength: 3, brand_voice_fit: 4, hashtag_relevance: 3, platform_fit: 4 },\n  v3_fewshot:                      { hook_strength: 3, brand_voice_fit: 4, hashtag_relevance: 3, platform_fit: 4 },\n  v4_cot:                          { hook_strength: 4, brand_voice_fit: 3, hashtag_relevance: 3, platform_fit: 3 },\n  v5_fewshot_cot_hashtag_strategy: { hook_strength: 4, brand_voice_fit: 5, hashtag_relevance: 5, platform_fit: 4 }\n};\n\nfunction jitter(n) {\n  const delta = (Math.random() - 0.5); // +/- 0.5\n  return Math.max(1, Math.min(5, Math.round((n + delta) * 10) / 10));\n}\n\nconst base = baseScores[variantId] || { hook_strength: 3, brand_voice_fit: 3, hashtag_relevance: 3, platform_fit: 3 };\nconst scores = {\n  hook_strength: jitter(base.hook_strength),\n  brand_voice_fit: jitter(base.brand_voice_fit),\n  hashtag_relevance: jitter(base.hashtag_relevance),\n  platform_fit: jitter(base.platform_fit)\n};\n\nconst values = Object.values(scores);\nconst overall = Number((values.reduce((a, b) => a + b, 0) / values.length).toFixed(2));\n\nreturn {\n  json: {\n    ...item,\n    ...scores,\n    overall_score: overall\n  }\n};"
+      },
+      "id": "8f8783e8-74a6-4fc2-8c91-840f35c7694e",
+      "name": "Simulate Judge Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "9df0781d-b2bb-4e7f-92c5-5bd03048669f",
+      "name": "Aggregate All Results",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        928,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const allItems = $input.all().map(i => i.json);\nlet rows = allItems;\nif (allItems.length === 1 && Array.isArray(allItems[0].data)) {\n  rows = allItems[0].data;\n}\n\nconst grouped = {};\nfor (const row of rows) {\n  if (!grouped[row.variantId]) {\n    grouped[row.variantId] = { variantId: row.variantId, variantLabel: row.variantLabel, scores: [] };\n  }\n  if (typeof row.overall_score === 'number') {\n    grouped[row.variantId].scores.push(row.overall_score);\n  }\n}\n\nconst summary = Object.values(grouped).map(g => ({\n  variantId: g.variantId,\n  variantLabel: g.variantLabel,\n  avgOverallScore: g.scores.length ? Number((g.scores.reduce((a, b) => a + b, 0) / g.scores.length).toFixed(2)) : null,\n  sampleSize: g.scores.length\n})).sort((a, b) => (b.avgOverallScore || 0) - (a.avgOverallScore || 0));\n\nreturn [\n  { json: { summary, rawResults: rows } }\n];"
+      },
+      "id": "9524eae6-385a-4ab5-ae92-d796534399c7",
+      "name": "Compute Variant Averages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        304
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b49d0cdd-db88-498b-843e-dde7e3fdbc08",
+      "name": "Final Report",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        304
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Build Test Matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Test Matrix": {
+      "main": [
+        [
+          {
+            "node": "Simulate Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Generation": {
+      "main": [
+        [
+          {
+            "node": "Simulate Judge Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Judge Score": {
+      "main": [
+        [
+          {
+            "node": "Aggregate All Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate All Results": {
+      "main": [
+        [
+          {
+            "node": "Compute Variant Averages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Variant Averages": {
+      "main": [
+        [
+          {
+            "node": "Final Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "47e72ac9-3e8f-47bd-932d-eab1c26e7caa",
+  "meta": {
+    "instanceId": "8e7b79d16d8f68f79d9c7462c02293b1354d39de0f3fbbe5b1c124b6f52e625c"
+  },
+  "nodeGroups": [],
+  "id": "xU1QpxXye50PtAHy",
+  "tags": []
+}
