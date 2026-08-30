@@ -1,0 +1,311 @@
+{
+  "summary": [
+    {
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "avgOverallScore": 4.48,
+      "sampleSize": 5
+    },
+    {
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "avgOverallScore": 3.42,
+      "sampleSize": 5
+    },
+    {
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "avgOverallScore": 3.4,
+      "sampleSize": 5
+    },
+    {
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "avgOverallScore": 3.26,
+      "sampleSize": 5
+    },
+    {
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "avgOverallScore": 1.98,
+      "sampleSize": 5
+    }
+  ],
+  "rawResults": [
+    {
+      "topic": "a new cold brew coffee bottle",
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "generatedText": "Check out our a new cold brew coffee bottle! #new #product #musthave #shopnow #trending",
+      "hook_strength": 2.1,
+      "brand_voice_fit": 1.5,
+      "hashtag_relevance": 1.8,
+      "platform_fit": 1.7,
+      "overall_score": 1.77
+    },
+    {
+      "topic": "a new cold brew coffee bottle",
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "generatedText": "Meet the upgrade you didn't know you needed: a new cold brew coffee bottle. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname",
+      "hook_strength": 3.2,
+      "brand_voice_fit": 4.2,
+      "hashtag_relevance": 3.4,
+      "platform_fit": 3.6,
+      "overall_score": 3.6
+    },
+    {
+      "topic": "a new cold brew coffee bottle",
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "generatedText": "We made a new cold brew coffee bottle. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community",
+      "hook_strength": 2.9,
+      "brand_voice_fit": 3.5,
+      "hashtag_relevance": 2.7,
+      "platform_fit": 4.0,
+      "overall_score": 3.27
+    },
+    {
+      "topic": "a new cold brew coffee bottle",
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "generatedText": "AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: a new cold brew coffee bottle.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname",
+      "hook_strength": 3.5,
+      "brand_voice_fit": 2.7,
+      "hashtag_relevance": 3.1,
+      "platform_fit": 3.0,
+      "overall_score": 3.08
+    },
+    {
+      "topic": "a new cold brew coffee bottle",
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "generatedText": "POST: We made a new cold brew coffee bottle so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial",
+      "hook_strength": 3.7,
+      "brand_voice_fit": 5,
+      "hashtag_relevance": 5,
+      "platform_fit": 3.5,
+      "overall_score": 4.3
+    },
+    {
+      "topic": "an eco-friendly yoga mat",
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "generatedText": "Check out our an eco-friendly yoga mat! #new #product #musthave #shopnow #trending",
+      "hook_strength": 2.3,
+      "brand_voice_fit": 2.2,
+      "hashtag_relevance": 1.8,
+      "platform_fit": 1.7,
+      "overall_score": 2.0
+    },
+    {
+      "topic": "an eco-friendly yoga mat",
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "generatedText": "Meet the upgrade you didn't know you needed: an eco-friendly yoga mat. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname",
+      "hook_strength": 3.5,
+      "brand_voice_fit": 3.8,
+      "hashtag_relevance": 2.6,
+      "platform_fit": 3.6,
+      "overall_score": 3.38
+    },
+    {
+      "topic": "an eco-friendly yoga mat",
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "generatedText": "We made an eco-friendly yoga mat. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community",
+      "hook_strength": 3.3,
+      "brand_voice_fit": 4.1,
+      "hashtag_relevance": 3.3,
+      "platform_fit": 4.2,
+      "overall_score": 3.72
+    },
+    {
+      "topic": "an eco-friendly yoga mat",
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "generatedText": "AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: an eco-friendly yoga mat.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname",
+      "hook_strength": 4.0,
+      "brand_voice_fit": 3.5,
+      "hashtag_relevance": 2.9,
+      "platform_fit": 3.1,
+      "overall_score": 3.38
+    },
+    {
+      "topic": "an eco-friendly yoga mat",
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "generatedText": "POST: We made an eco-friendly yoga mat so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial",
+      "hook_strength": 4.3,
+      "brand_voice_fit": 5,
+      "hashtag_relevance": 5,
+      "platform_fit": 4.1,
+      "overall_score": 4.6
+    },
+    {
+      "topic": "a subscription meal-kit service",
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "generatedText": "Check out our a subscription meal-kit service! #new #product #musthave #shopnow #trending",
+      "hook_strength": 2.2,
+      "brand_voice_fit": 1.5,
+      "hashtag_relevance": 1.7,
+      "platform_fit": 1.8,
+      "overall_score": 1.8
+    },
+    {
+      "topic": "a subscription meal-kit service",
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "generatedText": "Meet the upgrade you didn't know you needed: a subscription meal-kit service. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname",
+      "hook_strength": 2.6,
+      "brand_voice_fit": 3.7,
+      "hashtag_relevance": 2.6,
+      "platform_fit": 3.8,
+      "overall_score": 3.17
+    },
+    {
+      "topic": "a subscription meal-kit service",
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "generatedText": "We made a subscription meal-kit service. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community",
+      "hook_strength": 3.1,
+      "brand_voice_fit": 3.9,
+      "hashtag_relevance": 2.9,
+      "platform_fit": 3.7,
+      "overall_score": 3.4
+    },
+    {
+      "topic": "a subscription meal-kit service",
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "generatedText": "AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: a subscription meal-kit service.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname",
+      "hook_strength": 3.8,
+      "brand_voice_fit": 3.4,
+      "hashtag_relevance": 3.1,
+      "platform_fit": 3.1,
+      "overall_score": 3.35
+    },
+    {
+      "topic": "a subscription meal-kit service",
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "generatedText": "POST: We made a subscription meal-kit service so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial",
+      "hook_strength": 3.7,
+      "brand_voice_fit": 5,
+      "hashtag_relevance": 4.7,
+      "platform_fit": 3.9,
+      "overall_score": 4.33
+    },
+    {
+      "topic": "wireless noise-cancelling earbuds",
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "generatedText": "Check out our wireless noise-cancelling earbuds! #new #product #musthave #shopnow #trending",
+      "hook_strength": 2.5,
+      "brand_voice_fit": 2.1,
+      "hashtag_relevance": 2.1,
+      "platform_fit": 2.2,
+      "overall_score": 2.23
+    },
+    {
+      "topic": "wireless noise-cancelling earbuds",
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "generatedText": "Meet the upgrade you didn't know you needed: wireless noise-cancelling earbuds. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname",
+      "hook_strength": 3.3,
+      "brand_voice_fit": 4.3,
+      "hashtag_relevance": 2.7,
+      "platform_fit": 3.5,
+      "overall_score": 3.45
+    },
+    {
+      "topic": "wireless noise-cancelling earbuds",
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "generatedText": "We made wireless noise-cancelling earbuds. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community",
+      "hook_strength": 2.8,
+      "brand_voice_fit": 3.8,
+      "hashtag_relevance": 2.7,
+      "platform_fit": 4.4,
+      "overall_score": 3.42
+    },
+    {
+      "topic": "wireless noise-cancelling earbuds",
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "generatedText": "AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: wireless noise-cancelling earbuds.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname",
+      "hook_strength": 4.4,
+      "brand_voice_fit": 2.8,
+      "hashtag_relevance": 3.2,
+      "platform_fit": 2.9,
+      "overall_score": 3.33
+    },
+    {
+      "topic": "wireless noise-cancelling earbuds",
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "generatedText": "POST: We made wireless noise-cancelling earbuds so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial",
+      "hook_strength": 4.4,
+      "brand_voice_fit": 5,
+      "hashtag_relevance": 4.8,
+      "platform_fit": 3.7,
+      "overall_score": 4.47
+    },
+    {
+      "topic": "a productivity note-taking app",
+      "variantId": "v1_naive",
+      "variantLabel": "Naive baseline",
+      "generatedText": "Check out our a productivity note-taking app! #new #product #musthave #shopnow #trending",
+      "hook_strength": 2.1,
+      "brand_voice_fit": 1.8,
+      "hashtag_relevance": 2.1,
+      "platform_fit": 2.4,
+      "overall_score": 2.1
+    },
+    {
+      "topic": "a productivity note-taking app",
+      "variantId": "v2_persona_constraints",
+      "variantLabel": "Persona + constraints",
+      "generatedText": "Meet the upgrade you didn't know you needed: a productivity note-taking app. No hype, just results.\\n#minimalist #newdrop #upgrade #dailyuse #brandname",
+      "hook_strength": 2.9,
+      "brand_voice_fit": 3.7,
+      "hashtag_relevance": 3.5,
+      "platform_fit": 4.0,
+      "overall_score": 3.52
+    },
+    {
+      "topic": "a productivity note-taking app",
+      "variantId": "v3_fewshot",
+      "variantLabel": "Few-shot style transfer",
+      "generatedText": "We made a productivity note-taking app. You bring the everyday. That's the deal.\\n#brandvoice #everyday #simple #madeforyou #community",
+      "hook_strength": 2.6,
+      "brand_voice_fit": 3.5,
+      "hashtag_relevance": 2.6,
+      "platform_fit": 4.1,
+      "overall_score": 3.2
+    },
+    {
+      "topic": "a productivity note-taking app",
+      "variantId": "v4_cot",
+      "variantLabel": "Chain-of-thought",
+      "generatedText": "AUDIENCE_HOOK: People juggling too much, craving one less decision.\\nANGLES: (1) time saved, (2) quality upgrade.\\nCHOICE: time saved resonates harder with our core audience.\\nPOST: One less thing to think about today: a productivity note-taking app.\\nHASHTAGS: #timesaved #simplify #dailywin #onelessthing #brandname",
+      "hook_strength": 4.3,
+      "brand_voice_fit": 2.9,
+      "hashtag_relevance": 2.6,
+      "platform_fit": 2.9,
+      "overall_score": 3.17
+    },
+    {
+      "topic": "a productivity note-taking app",
+      "variantId": "v5_fewshot_cot_hashtag_strategy",
+      "variantLabel": "Few-shot + CoT + hashtag strategy",
+      "generatedText": "POST: We made a productivity note-taking app so your day starts easier, not harder.\\nHASHTAGS: #newlaunch, #dailyroutine, #simplified, #routinehack, #brandnameofficial",
+      "hook_strength": 4.5,
+      "brand_voice_fit": 5,
+      "hashtag_relevance": 5,
+      "platform_fit": 4.4,
+      "overall_score": 4.72
+    }
+  ]
+}
