@@ -1,6 +1,6 @@
 # PromptRelay: Prompt Engineering A/B Testing  for Social Media Content Generation
 
-An n8n-orchestrated pipeline that A/B tests 5 different prompt engineering strategies for generating social media posts + hashtags, and scores the outputs using an LLM-as-judge evaluation step.
+An n8n-orchestrated pipeline that A/B tests 5 different prompt engineering strategies for generating social media posts + hashtags, and scores the outputs on Rule based .
 
 **One-line summary:** *Automated a 5-variant prompt engineering evaluation pipeline in n8n, comparing zero-shot, few-shot, and chain-of-thought strategies for social content generation, scored across hook strength, brand-voice fit, hashtag relevance, and platform fit.*
 
