@@ -75,7 +75,7 @@ Aggregated average score per variant, from an actual run:
 | 4 | v4 — Chain-of-thought | 3.17 | 5 |
 | 5 | v1 — Naive baseline | 1.88 | 5 |
 
-![Results comparison chart](comparison-chart.png)
+![Results comparison chart](comparison_chart.png)
 
 ### Sample output (raw item from the run)
 
